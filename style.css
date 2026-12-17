@@ -1,0 +1,43 @@
+/* 左侧固定栏版式
+   想换颜色，改 --accent 和 --brand 这两行 */
+:root {
+  --text: #1c1c22;
+  --muted: #646472;
+  --accent: #086ab5;   /* 链接文字：UTokyo Blue 的加深版，保证看得清 */
+  --brand: #0b8bee;    /* 下划线：东大官方 UTokyo Blue */
+}
+
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 56px 24px; color: var(--text); background: #fff; }
+p { margin: 0 0 12px; }
+h2 { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--brand); }
+a:hover { text-decoration-thickness: 2px; }
+.name { color: var(--text); text-decoration: none; }
+.role, .note, summary, footer { color: var(--muted); }
+nav a { text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline 2px var(--brand); }
+.paper { margin-bottom: 18px; }
+.paper p { margin: 0; }
+.news { display: flex; gap: 14px; }
+.news .note { flex: 0 0 76px; }
+summary { cursor: pointer; }
+footer { font-size: 14px; }
+
+body {
+  max-width: 900px; font: 16px/1.65 -apple-system, "Segoe UI", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  display: grid; grid-template-columns: 210px 1fr; column-gap: 64px; align-items: start;
+}
+header { position: sticky; top: 56px; grid-row: 1 / span 2; }
+.name { font-size: 23px; font-weight: 700; }
+.role { margin: 6px 0 22px; font-size: 15px; line-height: 1.5; }
+nav { display: flex; flex-direction: column; gap: 6px; }
+section { margin-bottom: 36px; }
+h2 { font-size: 18px; margin-bottom: 8px; }
+footer { grid-column: 2; margin-top: 12px; }
+
+@media (max-width: 700px) {
+  body { display: block; }
+  header { position: static; margin-bottom: 40px; }
+  nav { flex-direction: row; gap: 20px; }
+}
